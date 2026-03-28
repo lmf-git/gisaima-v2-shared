@@ -1,0 +1,7 @@
+{
+  "name": "gisaima-shared",
+  "version": "1.0.0",
+  "description": "Shared configurations for Gisaima game",
+  "main": "index.js",
+  "type": "module"
+}

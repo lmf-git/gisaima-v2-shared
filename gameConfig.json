@@ -1,0 +1,224 @@
+{
+  "units": {
+    "worker": {
+      "name": "Worker",
+      "cost": { "wood": 10, "clay": 5 },
+      "stats": { "health": 50, "attack": 5, "defense": 5, "speed": 10 }
+    },
+    "soldier": {
+      "name": "Soldier",
+      "cost": { "wood": 20, "clay": 10 },
+      "stats": { "health": 100, "attack": 15, "defense": 10, "speed": 8 }
+    },
+    "archer": {
+      "name": "Archer",
+      "cost": { "iron": 25, "wood": 10 },
+      "stats": { "health": 80, "attack": 20, "defense": 5, "speed": 12 }
+    },
+    "knight": {
+      "name": "Knight",
+      "cost": { "iron": 50, "wood": 20, "clay": 10 },
+      "stats": { "health": 150, "attack": 30, "defense": 20, "speed": 6 }
+    },
+    "noble": {
+      "name": "Noble",
+      "cost": { "iron": 100, "wood": 50, "clay": 50 },
+      "stats": { "health": 200, "attack": 50, "defense": 30, "speed": 4 },
+      "special": "conquer"
+    },
+    "wizard": {
+      "name": "Wizard",
+      "cost": { "iron": 150, "wood": 100, "clay": 50 },
+      "stats": { "health": 120, "attack": 40, "defense": 15, "speed": 10 },
+      "special": "magic"
+    },
+    "sorcerer": {
+      "name": "Sorcerer",
+      "cost": { "iron": 200, "wood": 150, "clay": 100 },
+      "stats": { "health": 180, "attack": 60, "defense": 25, "speed": 8 },
+      "special": "magic"
+    },
+    "catapult": {
+      "name": "Catapult",
+      "cost": { "iron": 300, "wood": 200, "clay": 100 },
+      "stats": { "health": 100, "attack": 100, "defense": 10, "speed": 5 },
+      "special": "siege"
+    },
+    "scout": {
+      "name": "Scout",
+      "cost": { "iron": 50, "wood": 30, "clay": 20 },
+      "stats": { "health": 60, "attack": 5, "defense": 5, "speed": 15 },
+      "special": "scout"
+    }
+  },
+  "buildings": {
+    "headquarters": {
+      "name": "Headquarters",
+      "levels": [
+        { "cost": {}, "slots": 1, "maxLevel": 30 },
+        { "cost": { "wood": 50, "clay": 30 }, "slots": 2 },
+        { "cost": { "wood": 100, "clay": 60 }, "slots": 3 },
+        { "cost": { "wood": 200, "clay": 120 }, "slots": 4 },
+        { "cost": { "wood": 400, "clay": 240 }, "slots": 5 }
+      ]
+    },
+    "barracks": {
+      "name": "Barracks",
+      "levels": [
+        { "cost": { "wood": 20, "clay": 10 }, "produces": ["soldier"], "maxLevel": 25 },
+        { "cost": { "wood": 40, "clay": 20 }, "produces": ["soldier", "worker"] },
+        { "cost": { "wood": 80, "clay": 40 }, "produces": ["soldier", "worker", "archer"] },
+        { "cost": { "wood": 160, "clay": 80 }, "produces": ["soldier", "worker", "archer", "knight"] }
+      ]
+    },
+    "warehouse": {
+      "name": "Warehouse",
+      "levels": [
+        { "cost": { "wood": 30, "clay": 15 }, "capacity": 1000, "maxLevel": 30 },
+        { "cost": { "wood": 60, "clay": 30 }, "capacity": 1229 },
+        { "cost": { "wood": 120, "clay": 60 }, "capacity": 1507 }
+      ]
+    },
+    "farm": {
+      "name": "Farm",
+      "levels": [
+        { "cost": { "wood": 25, "clay": 10 }, "population": 240, "maxLevel": 30 },
+        { "cost": { "wood": 50, "clay": 20 }, "population": 281 },
+        { "cost": { "wood": 100, "clay": 40 }, "population": 328 }
+      ]
+    },
+    "smithy": {
+      "name": "Smithy",
+      "levels": [
+        { "cost": { "wood": 40, "clay": 20 }, "upgrades": {}, "maxLevel": 20 },
+        { "cost": { "wood": 80, "clay": 40 }, "upgrades": { "soldier": 1 } },
+        { "cost": { "wood": 160, "clay": 80 }, "upgrades": { "soldier": 1, "archer": 1 } }
+      ]
+    },
+    "academy": {
+      "name": "Academy",
+      "levels": [
+        { "cost": { "wood": 50, "clay": 25 }, "researches": [], "maxLevel": 1 }
+      ]
+    },
+    "market": {
+      "name": "Market",
+      "levels": [
+        { "cost": { "wood": 50, "clay": 25 }, "merchants": 1, "maxLevel": 25 },
+        { "cost": { "wood": 100, "clay": 50 }, "merchants": 2 }
+      ]
+    },
+    "rally_point": {
+      "name": "Rally Point",
+      "levels": [
+        { "cost": { "wood": 10, "clay": 5 }, "maxLevel": 1 }
+      ]
+    }
+  },
+  "resources": {
+    "wood": { "gatherTime": 5 },
+    "clay": { "gatherTime": 7 },
+    "iron": { "gatherTime": 3 }
+  },
+  "monsters": {
+    "goblin": { "health": 30, "attack": 10, "reward": { "iron": 5 }, "type": "regular" },
+    "orc": { "health": 60, "attack": 20, "reward": { "wood": 10 }, "type": "regular" },
+    "troll": { "health": 100, "attack": 35, "reward": { "iron": 25 }, "type": "regular" },
+    "dragon": { "health": 300, "attack": 80, "reward": { "wood": 100, "iron": 100, "clay": 100 }, "type": "legendary" },
+    "phoenix": { "health": 250, "attack": 70, "reward": { "iron": 150 }, "type": "legendary" },
+    "lich_king": { "health": 400, "attack": 100, "reward": { "iron": 200, "clay": 150 }, "type": "legendary" }
+  },
+  "monsterStructures": {
+    "goblin_camp": {
+      "name": "Goblin Camp",
+      "spawns": ["goblin"],
+      "spawnRate": 5,
+      "health": 100,
+      "defense": 0
+    },
+    "orc_fortress": {
+      "name": "Orc Fortress",
+      "spawns": ["orc", "goblin"],
+      "spawnRate": 3,
+      "health": 200,
+      "defense": 20
+    },
+    "troll_lair": {
+      "name": "Troll Lair",
+      "spawns": ["troll", "orc"],
+      "spawnRate": 2,
+      "health": 300,
+      "defense": 40
+    },
+    "legendary_nest": {
+      "name": "Legendary Nest",
+      "spawns": ["dragon", "phoenix", "lich_king"],
+      "spawnRate": 0.5,
+      "health": 500,
+      "defense": 60,
+      "rarity": "legendary"
+    }
+  },
+  "behaviors": {
+    "aggressive": { "name": "Aggressive", "attackChance": 0.8, "targetType": "any" },
+    "destructive": { "name": "Destructive", "attackChance": 0.9, "targetType": "buildings" },
+    "hunter": { "name": "Hunter", "attackChance": 0.7, "targetType": "units" },
+    "territorial": { "name": "Territorial", "attackChance": 0.5, "targetType": "invaders" },
+    "cowardly": { "name": "Cowardly", "attackChance": 0.2, "targetType": "weak" },
+    "retreating": { "name": "Retreating", "attackChance": 0.1, "targetType": "none" }
+  },
+  "bonusResources": {
+    "ore_deposit": { "name": "Ore Deposit", "resource": "iron", "amount": 500, "rarity": "common" },
+    "timber_grove": { "name": "Timber Grove", "resource": "wood", "amount": 500, "rarity": "common" },
+    "clay_pit": { "name": "Clay Pit", "resource": "clay", "amount": 500, "rarity": "common" },
+    "treasure_chest": { "name": "Treasure Chest", "resource": "iron", "amount": 1000, "rarity": "rare" },
+    "ancient_gold": { "name": "Ancient Gold", "resource": "iron", "amount": 2000, "rarity": "legendary" }
+  },
+  "spells": {
+    "fireball": {
+      "name": "Fireball",
+      "cost": { "iron": 50 },
+      "effect": "damage",
+      "value": 100,
+      "range": 5
+    },
+    "heal": {
+      "name": "Heal",
+      "cost": { "wood": 30, "clay": 20 },
+      "effect": "heal",
+      "value": 50,
+      "range": 0
+    },
+    "shield": {
+      "name": "Shield",
+      "cost": { "iron": 40, "clay": 30 },
+      "effect": "defense",
+      "value": 20,
+      "duration": 3600
+    }
+  },
+  "researches": {
+    "swordsmanship": {
+      "name": "Swordsmanship",
+      "cost": { "iron": 200, "wood": 100 },
+      "effect": "unit_upgrade",
+      "target": "soldier",
+      "stat": "attack",
+      "value": 5
+    },
+    "archery": {
+      "name": "Archery",
+      "cost": { "iron": 150, "wood": 50 },
+      "effect": "unit_upgrade",
+      "target": "archer",
+      "stat": "attack",
+      "value": 10
+    },
+    "magic": {
+      "name": "Magic",
+      "cost": { "iron": 300, "wood": 200, "clay": 100 },
+      "effect": "unlock",
+      "target": "wizard"
+    }
+  }
+}
